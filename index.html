@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>h.9com · 에이닷구컴</title>
+<meta name="description" content="h.9com이 만드는 앱을 소개합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans KR", system-ui, sans-serif; background: #FAF8F5; color: #1F1B17; line-height: 1.7; word-break: keep-all; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 72px 0 40px; }
+  .logo { font-weight: 800; font-size: 40px; letter-spacing: -1px; margin: 0; }
+  .logo span { color: #4A3BB5; }
+  header p { color: #6B5F55; font-size: 18px; margin: 8px 0 0; }
+  h2 { font-size: 15px; letter-spacing: 1.5px; color: #6B5F55; font-weight: 500; margin: 0 0 16px; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; padding-bottom: 72px; }
+  .app { display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid #E8E1D8; border-radius: 20px;
+         padding: 20px; text-decoration: none; color: inherit; transition: transform .15s ease, box-shadow .15s ease; }
+  .app:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(40,30,90,.10); }
+  .app img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+  .app b { display: block; font-size: 19px; }
+  .app span { color: #6B5F55; font-size: 15px; }
+  .mono { width: 64px; height: 64px; border-radius: 16px; flex: none; display: grid; place-items: center;
+          color: #fff; font-style: normal; font-weight: 800; font-size: 28px; }
+  .app small { display: block; font-size: 14px; margin-top: 2px; }
+  .app small a { color: #6B5F55; }
+  footer { border-top: 1px solid #E8E1D8; padding: 28px 0 48px; font-size: 14px; color: #6B5F55; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="logo">h<span>.</span>9com</h1>
+    <p>일상에 작게 쓸모 있는 앱을 만듭니다.</p>
+  </header>
+  <h2>APPS</h2>
+  <div class="apps">
+    <!-- 새 앱은 아래 a 블록을 복사해 추가 -->
+    <a class="app" href="/mworagobonaeji/">
+      <img src="/mworagobonaeji-icon.svg" alt="">
+      <div><b>뭐라고 보내지</b><span>받는 분에 맞는 인사 문구와 카드</span></div>
+    </a>
+    <a class="app" href="/snakeescape/">
+      <i class="mono" style="background:#2F7D4F">S</i>
+      <div><b>Snake Escape</b><span>뱀을 탭해서 탈출시키는 퍼즐 게임</span></div>
+    </a>
+    <div class="app">
+      <i class="mono" style="background:#E0873A">스</i>
+      <div><b>스스공</b><span>우리 학교 시간표·급식·학사일정</span>
+      <small><a href="/seuseugong/privacy.html">개인정보처리방침</a> · <a href="/seuseugong/terms.html">이용약관</a></small></div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    에이닷구컴 (h.9com) · 대표 김현식 · 사업자등록번호 259-05-03787<br>
+    문의 <a href="mailto:ssd9911033@gmail.com">ssd9911033@gmail.com</a> · © 2026 h.9com
+  </div>
+</footer>
+</body>
+</html>
