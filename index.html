@@ -16,7 +16,7 @@
     --bg: #0C0B0A; --deep: #070605; --raised: #1C1A18;
     --text: #EFE9DE; --sub: #AAA398; --muted: #8A847A;
     --line: rgba(239,233,222,.12);
-    --violet: #4A3BB5; --green: #2E7A4E; --orange: #B8601F;
+    --violet: #4A3BB5; --green: #223047; --orange: #2F55B5;
     --serif: "Pretendard Variable", Pretendard, system-ui, sans-serif;
     --ease: cubic-bezier(.2,.7,.2,1);
   }
@@ -61,8 +61,10 @@
   .hero .s1 { position: absolute; z-index: 1; left: 38%; top: 14%; width: 22%; aspect-ratio: 4 / 5; }
   .hero .s1 img { object-position: 50% 42%; }
   .hero .s2 { position: absolute; z-index: 1; right: 4%; top: -6%; width: 13%; aspect-ratio: 3 / 4; }
-  .hero .s2 img { object-position: 50% 75%; }
-  .hero .s3 { position: absolute; z-index: 3; left: 9%; top: 52%; width: 10%; aspect-ratio: 1; }
+  .hero .s2 img { object-position: 50% 52%; }
+  .hero .s3 { position: absolute; z-index: 3; left: 6%; top: 44%; width: 14%; aspect-ratio: 1; }
+  .shot.sticker { background: none; overflow: visible; }
+  .shot.sticker img { object-fit: contain; }
   .hero .caption { position: relative; z-index: 2; margin-top: 40px; max-width: 22em; font-size: 15px; color: var(--sub); }
   .hero .caption b { color: var(--text); font-weight: 500; }
 
@@ -76,7 +78,7 @@
   .statement .a { left: 6%; top: 40px; width: 20%; aspect-ratio: 3 / 4; }
   .statement .a img { object-position: 50% 20%; }
   .statement .b { right: 0; bottom: 40px; width: 28%; aspect-ratio: 4 / 3; }
-  .statement .b img { object-position: 50% 62%; }
+  .statement .b img { object-position: 50% 48%; }
   .statement p { position: relative; z-index: 2; mix-blend-mode: difference; margin: 0 auto; max-width: 15em; text-align: center; font-size: clamp(32px, 4.6vw, 68px); line-height: 1.3; }
 
   /* 앱 소개 */
@@ -88,7 +90,8 @@
   .app h2 { margin: 0 0 64px; font-size: clamp(48px, 8vw, 128px); line-height: 1.08; }
   .app-body { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: end; }
   .app.flip .app-body { grid-template-columns: 7fr 5fr; }
-  .app.flip .visual { order: 2; }
+  .app.flip .app-body > div:first-child { order: 2; }
+
   .app p.desc { font-size: 18px; color: var(--sub); margin: 0 0 32px; max-width: 26em; }
   .app ul { margin: 0 0 40px; padding: 0; list-style: none; max-width: 30em; }
   .app li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
@@ -107,6 +110,13 @@
   .visual .side { grid-column: 10 / 13; aspect-ratio: 3 / 4; margin-bottom: 64px; }
   .visual .art { grid-column: 2 / 12; }
   .visual svg { width: 100%; height: auto; display: block; }
+  .visual.sg { grid-template-columns: repeat(12, 1fr); align-items: start; }
+  .visual.sg .widget { grid-column: 1 / 9; width: 100%; border-radius: 28px; }
+  .visual.sg .widget.small { grid-column: 9 / 13; border-radius: 20px; margin-top: 48px; }
+  .visual.sg .grow { grid-column: 1 / 13; margin: 24px 0 0; }
+  .visual.sg .grow div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: end; }
+  .visual.sg .grow img { width: 100%; }
+  .visual.sg .grow figcaption { margin-top: 8px; text-align: center; }
 
   /* 대표의 말 */
   .note { padding: 128px 0; border-top: 1px solid var(--line); }
@@ -148,7 +158,7 @@
     .app-top { margin-bottom: 24px; }
     .app-top span.kind { display: none; }
     .app-body, .app.flip .app-body, .note .wrap { grid-template-columns: 1fr; gap: 40px; }
-    .app.flip .visual { order: 0; }
+    .app.flip .app-body > div:first-child { order: 0; }
     .visual .main { grid-column: 1 / 9; }
     .visual .side { grid-column: 9 / 13; margin-bottom: 32px; }
     .visual .art { grid-column: 1 / 13; }
@@ -177,15 +187,15 @@
   <div class="wrap">
     <h1 class="serif rise"><span>손에 쥐면</span><span class="l2">바로 쓰이는</span></h1>
     <div class="shot s1 rise d1"><img src="/mworagobonaeji/lp-shot-2.webp" alt="화분 사진 위에 손글씨 인사가 얹힌 카드"></div>
-    <div class="shot s2 rise d2"><img src="/mworagobonaeji/lp-shot-4.webp" alt="" aria-hidden="true"></div>
-    <div class="shot s3 rise d2"><img src="/mworagobonaeji/lp-shot-6.webp" alt="" aria-hidden="true" style="width:297%; height:auto; max-width:none; margin-left:-154%; margin-top:-240%"></div>
+    <div class="shot s2 rise d2"><img src="/snakeescape/se-home.webp" alt="" aria-hidden="true"></div>
+    <div class="shot s3 sticker rise d2"><img src="/seuseugong/sg-cheer.webp" alt="" aria-hidden="true"></div>
     <p class="caption rise d2"><b>작은 앱을 만듭니다.</b> 명절 인사를 고민하는 부모님 세대부터, 시간표를 챙기는 학생, 잠깐 머리를 식히고 싶은 누구에게나.</p>
   </div>
 </section>
 
 <section class="statement">
   <div class="shot a"><img src="/mworagobonaeji/lp-shot-1.webp" alt="" aria-hidden="true" loading="lazy"></div>
-  <div class="shot b"><img src="/mworagobonaeji/lp-shot-6.webp" alt="" aria-hidden="true" loading="lazy"></div>
+  <div class="shot b"><img src="/snakeescape/se-boss.webp" alt="" aria-hidden="true" loading="lazy"></div>
   <div class="wrap"><p class="serif">설명서 없이,<br>열자마자 쓸 수 있게</p></div>
 </section>
 
@@ -216,7 +226,7 @@
 
 <section class="app flip" id="snakeescape">
   <div class="wrap">
-    <div class="app-top"><span class="num">02</span><span class="tile g">S</span><b>Snake Escape</b><span class="kind">퍼즐 게임</span></div>
+    <div class="app-top"><span class="num">02</span><span class="tile g"><img src="/snakeescape/se-icon.webp" alt=""></span><b>Snake Escape</b><span class="kind">퍼즐 게임</span></div>
     <h2 class="serif">뱀을 하나씩 톡,<br>판 밖으로 탈출</h2>
     <div class="app-body">
       <div>
@@ -232,27 +242,9 @@
           <a class="text-link" href="/snakeescape/terms.html">이용약관</a>
         </div>
       </div>
-      <div class="visual" aria-hidden="true">
-        <div class="art">
-          <svg viewBox="0 0 480 360">
-            <rect width="480" height="360" fill="#1B4A30"/>
-            <rect x="60" y="20" width="360" height="320" fill="#235E3C"/>
-            <g stroke="#2F7049" stroke-width="1"><path d="M120 20v320M180 20v320M240 20v320M300 20v320M360 20v320M60 80h360M60 140h360M60 200h360M60 260h360"/></g>
-            <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="34">
-              <path d="M90 110 H210 V230" stroke="#FFD15C"/>
-              <path d="M270 50 V170 H390" stroke="#FF8A65"/>
-              <path d="M150 310 V250 H330 V200" stroke="#9AD7FF"/>
-              <path d="M390 250 V310 H270" stroke="#EFE9DE"/>
-            </g>
-            <g fill="#0C0B0A">
-              <circle cx="216" cy="224" r="4"/><circle cx="204" cy="224" r="4"/>
-              <circle cx="384" cy="164" r="4"/><circle cx="384" cy="176" r="4"/>
-              <circle cx="324" cy="206" r="4"/><circle cx="336" cy="206" r="4"/>
-              <circle cx="276" cy="304" r="4"/><circle cx="276" cy="316" r="4"/>
-            </g>
-            <path d="M428 170 h32 m-10 -10 l10 10 -10 10" stroke="#EFE9DE" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
+      <div class="visual">
+        <div class="shot main"><img src="/snakeescape/se-home.webp" alt="Snake Escape 홈 화면, 하트 모양 판에 얽힌 뱀들" loading="lazy" style="object-position:50% 30%"></div>
+        <div class="shot side"><img src="/snakeescape/se-boss.webp" alt="레벨 100 보스 판" loading="lazy" style="object-position:50% 20%"></div>
       </div>
     </div>
   </div>
@@ -260,7 +252,7 @@
 
 <section class="app" id="seuseugong">
   <div class="wrap">
-    <div class="app-top"><span class="num">03</span><span class="tile o">스</span><b>스스공</b><span class="kind">스스로 공부 · 학교생활 도우미</span></div>
+    <div class="app-top"><span class="num">03</span><span class="tile o"><img src="/seuseugong/sg-icon.webp" alt=""></span><b>스스공</b><span class="kind">스스로 공부 · 학교생활 도우미</span></div>
     <h2 class="serif">오늘 시간표와 급식,<br>한 화면에</h2>
     <div class="app-body">
       <div>
@@ -269,6 +261,7 @@
           <li>교육부 나이스 교육정보 개방 포털의 공식 데이터</li>
           <li>오늘 몇 교시에 무슨 과목인지 한눈에</li>
           <li>시험, 방학 같은 학사일정 미리 보기</li>
+          <li>학원 시간은 비워 두고 짜 주는 공부 계획</li>
         </ul>
         <div class="actions">
           <span class="soon">곧 출시</span>
@@ -276,23 +269,13 @@
           <a class="text-link" href="/seuseugong/terms.html">이용약관</a>
         </div>
       </div>
-      <div class="visual" aria-hidden="true">
-        <div class="art">
-          <svg viewBox="0 0 480 380" font-family="Pretendard Variable, Pretendard, sans-serif">
-            <rect width="480" height="380" fill="#F5E8DC"/>
-            <rect x="72" y="24" width="336" height="356" rx="0" fill="#FDFBF7"/>
-            <text x="100" y="66" font-size="14" fill="#7B7266">12월 18일 금요일</text>
-            <text x="100" y="98" font-size="24" font-weight="700" fill="#1F1B16">오늘 시간표</text>
-            <g font-size="16" fill="#1F1B16">
-              <rect x="100" y="118" width="280" height="40" rx="8" fill="#F5E8DC"/><text x="116" y="144" fill="#7B7266">1교시</text><text x="184" y="144">국어</text>
-              <rect x="100" y="166" width="280" height="40" rx="8" fill="#B8601F"/><text x="116" y="192" fill="#F8DCC4">2교시</text><text x="184" y="192" fill="#fff" font-weight="700">수학</text><text x="328" y="192" fill="#fff" font-size="13">지금</text>
-              <rect x="100" y="214" width="280" height="40" rx="8" fill="#F5E8DC"/><text x="116" y="240" fill="#7B7266">3교시</text><text x="184" y="240">과학</text>
-              <rect x="100" y="262" width="280" height="40" rx="8" fill="#F5E8DC"/><text x="116" y="288" fill="#7B7266">4교시</text><text x="184" y="288">영어</text>
-            </g>
-            <text x="100" y="336" font-size="13" fill="#7B7266">점심 급식</text>
-            <text x="100" y="360" font-size="16" fill="#1F1B16">현미밥 · 된장국 · 제육볶음 · 귤</text>
-          </svg>
-        </div>
+      <div class="visual sg">
+        <img class="widget" src="/seuseugong/sg-widget-today.webp" alt="오늘 할 공부를 보여 주는 홈 화면 위젯: 국어 2단원 진도, 4개 중 1개 했어요" loading="lazy">
+        <img class="widget small" src="/seuseugong/sg-widget-upcoming.webp" alt="다가오는 일 위젯: 수행평가와 시험 D-day" loading="lazy">
+        <figure class="grow">
+          <div><img src="/seuseugong/sg-stage0.webp" alt="" loading="lazy"><img src="/seuseugong/sg-stage1.webp" alt="" loading="lazy"><img src="/seuseugong/sg-stage2.webp" alt="" loading="lazy"><img src="/seuseugong/sg-stage3.webp" alt="" loading="lazy"><img src="/seuseugong/sg-stage4.webp" alt="" loading="lazy"></div>
+          <figcaption class="label">공부를 끝낼 때마다 스공이가 씨앗에서 꽃까지 자라요</figcaption>
+        </figure>
       </div>
     </div>
   </div>
