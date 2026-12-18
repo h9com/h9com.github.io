@@ -118,14 +118,13 @@
   .visual.sg .grow img { width: 100%; }
   .visual.sg .grow figcaption { margin-top: 8px; text-align: center; }
 
-  /* 대표의 말 */
-  .note { padding: 128px 0; border-top: 1px solid var(--line); }
-  .note .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; }
-  .note blockquote { margin: 0; grid-column: 2; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.6; font-weight: 500; letter-spacing: -0.02em; }
-  .note cite { display: block; margin-top: 24px; font-style: normal; font-family: "Pretendard Variable", Pretendard, sans-serif; letter-spacing: 0; }
 
   /* 마무리: 글자 사이 작은 사진 */
   .closing { padding: 96px 0 128px; text-align: center; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--text); }
   .closing a { text-decoration: none; display: inline-block; }
   .closing .big { font-size: clamp(56px, 11vw, 176px); line-height: 1.1; display: block; }
   .closing .inline { display: inline-block; vertical-align: middle; width: .9em; height: .62em; margin: 0 .12em; border-radius: 4px; overflow: hidden; transform: translateY(-.06em); }
@@ -133,11 +132,6 @@
   .closing .mail { display: block; margin-top: 32px; font-size: 15px; color: var(--sub); }
   .closing a:hover .mail { color: var(--text); }
 
-  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: 13px; color: var(--muted); line-height: 1.8; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  footer nav a { text-decoration: none; }
-  footer nav a:hover { color: var(--text); }
 
   @media (max-width: 860px) {
     .wrap { padding: 0 20px; }
@@ -157,13 +151,11 @@
     .app h2 { margin-bottom: 40px; }
     .app-top { margin-bottom: 24px; }
     .app-top span.kind { display: none; }
-    .app-body, .app.flip .app-body, .note .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .app-body, .app.flip .app-body { grid-template-columns: 1fr; gap: 40px; }
     .app.flip .app-body > div:first-child { order: 0; }
     .visual .main { grid-column: 1 / 9; }
     .visual .side { grid-column: 9 / 13; margin-bottom: 32px; }
     .visual .art { grid-column: 1 / 13; }
-    .note { padding: 80px 0; }
-    .note blockquote { grid-column: 1; }
     .closing { padding: 64px 0 96px; }
   }
 </style>
@@ -281,12 +273,6 @@
   </div>
 </section>
 
-<section class="note" id="about">
-  <div class="wrap">
-    <p class="label">만드는 곳<br>에이닷구컴, 부산</p>
-    <blockquote class="serif">필요한 기능만 넣고, 글씨는 크게, 버튼은 누르기 쉽게 만듭니다. 회원가입 없이 바로 쓰고, 꼭 필요한 정보만 다룹니다. 앱을 쓰다 불편한 점이 있으면 메일로 알려 주세요. 직접 읽고 답장드립니다.<cite class="label">대표 김현식</cite></blockquote>
-  </div>
-</section>
 
 <section class="closing" id="contact">
   <div class="wrap">
@@ -301,17 +287,11 @@
 
 <footer>
   <div class="wrap">
-    <div>
-      에이닷구컴 (h.9com) · 대표 김현식 · 사업자등록번호 259-05-03787<br>
-      부산광역시 연제구 여고로52번길 25, 204호
-    </div>
-    <nav>
-      <a href="/mworagobonaeji/">뭐라고 보내지</a>
-      <a href="/snakeescape/">Snake Escape 고객 지원</a>
-      <span>© 2026 h.9com</span>
-    </nav>
+    <span>© 2026 h.9com</span>
+    <a href="mailto:ssd9911033@gmail.com">ssd9911033@gmail.com</a>
   </div>
 </footer>
+
 
 </body>
 </html>
