@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>h.9com · 손에 쥐면 바로 쓰이는 작은 앱</title>
+<script>document.documentElement.classList.add("js")</script>
 <meta name="description" content="에이닷구컴(h.9com)은 인사 카드 앱 뭐라고 보내지, 퍼즐 게임 Snake Escape, 학교생활 앱 스스공을 만듭니다.">
 <meta property="og:title" content="h.9com">
 <meta property="og:description" content="손에 쥐면 바로 쓰이는 작은 앱을 만듭니다.">
 <meta property="og:image" content="https://h9com.com/mworagobonaeji/lp-og.jpg">
 <meta name="theme-color" content="#0C0B0A">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
 <style>
-  /* 밤의 화면: 검은 바탕, 큰 명조 글씨, 색은 앱 화면과 아이콘에만 */
+  /* 밤의 화면: 검은 바탕, 큰 고딕 글씨, 색은 앱 화면과 아이콘에만 */
   :root {
     --bg: #0C0B0A; --deep: #070605; --raised: #1C1A18;
     --text: #EFE9DE; --sub: #AAA398; --muted: #8A847A;
@@ -66,6 +70,13 @@
   .shot.sticker { background: none; overflow: visible; }
   .shot.sticker img { object-fit: contain; }
   .hero .caption { position: relative; z-index: 2; margin-top: 40px; max-width: 22em; font-size: 15px; color: var(--sub); }
+  .hero .s4 { position: absolute; z-index: 1; right: 14%; top: 78%; width: 12%; aspect-ratio: 4 / 5; }
+  .js .hero .shot { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .js .hero .shot.held { cursor: grabbing; z-index: 4; }
+  .hero .shot img { pointer-events: none; -webkit-user-drag: none; }
+  .hint { display: none; margin-top: 12px; color: var(--muted); }
+  .js .hint { display: block; }
+  .words span { transition: opacity .25s linear; }
   .hero .caption b { color: var(--text); font-weight: 500; }
 
   .rise { animation: rise .8s var(--ease) both; }
@@ -103,19 +114,68 @@
   .btn:active { transform: scale(.98); }
   .soon { font-size: 14px; color: var(--text); height: 48px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 24px; border: 1px solid rgba(239,233,222,.3); }
 
-  .visual { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; align-items: end; }
-  .visual .main { grid-column: 3 / 10; aspect-ratio: 4 / 5; }
-  .visual .side { grid-column: 10 / 13; aspect-ratio: 3 / 4; margin-bottom: 64px; }
-  .visual .art { grid-column: 2 / 12; }
-  .visual svg { width: 100%; height: auto; display: block; }
-  .visual.sg { grid-template-columns: repeat(12, 1fr); align-items: start; }
-  .visual.sg .widget { grid-column: 1 / 9; width: 100%; border-radius: 28px; }
-  .visual.sg .widget.small { grid-column: 9 / 13; border-radius: 20px; margin-top: 48px; }
-  .visual.sg .grow { grid-column: 1 / 13; margin: 24px 0 0; }
-  .visual.sg .grow div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: end; }
-  .visual.sg .grow img { width: 100%; }
-  .visual.sg .grow figcaption { margin-top: 8px; text-align: center; }
 
+
+  /* 제목: 화면에 들어오면 한 줄씩 올라옴 */
+  .lines span { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+  .lines i { display: block; font-style: normal; transition: transform .9s var(--ease); }
+  .lines span + span i { transition-delay: .1s; }
+  .js .lines:not(.in) i { transform: translateY(105%); }
+
+  /* 앱마다 직접 해 보는 칸 */
+  .app-body { align-items: center; }
+  .try { min-width: 0; color: var(--text); }
+  .try button { font: inherit; cursor: pointer; color: inherit; }
+  .try button:focus-visible, .try input:focus-visible + span, #board g:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+  .cards { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px; align-items: center; }
+  .who p { margin: 0 0 16px; font-size: 15px; color: var(--sub); }
+  .who div { display: flex; flex-direction: column; align-items: flex-start; }
+  .who button { background: none; border: 0; padding: 6px 0; min-height: 44px; font-size: clamp(22px, 2.2vw, 32px); font-weight: 700; letter-spacing: -.03em; line-height: 1.3; text-align: left;
+                color: #6E695F; transition: color .2s var(--ease), translate .3s var(--ease); }
+  .who button:hover { color: var(--sub); }
+  .who button[aria-pressed="true"] { color: var(--text); translate: 12px 0; }
+  .card { position: relative; aspect-ratio: 4 / 5; perspective: 900px; }
+  .card figure { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: 4px; opacity: 0; transform: translateY(24px) rotate(3deg); transition: opacity .35s var(--ease), transform .6s var(--ease); }
+  .card figure.on { opacity: 1; transform: none; z-index: 1; }
+  .card img { width: 100%; height: 100%; object-fit: cover; }
+  .card figcaption { position: absolute; left: 0; right: 0; padding: 9% 6%; text-align: center; font-family: "Nanum Pen Script", "Pretendard Variable", cursive; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.25; color: #1C1C1E; }
+  .card .top figcaption { top: 0; } .card .bottom figcaption { bottom: 0; }
+  .card .light figcaption { color: #fff; }
+  .card figcaption span { display: block; clip-path: inset(0 100% 0 0); }
+  .card .on figcaption span { clip-path: inset(0 -5% 0 0); transition: clip-path .7s linear .25s; }
+  .card .on figcaption span:nth-child(2) { transition-delay: .85s; } .card .on figcaption span:nth-child(3) { transition-delay: 1.45s; }
+
+  .puzzle { width: min(100%, 560px); margin: 0 auto; }
+  #board { display: block; width: 100%; height: auto; overflow: visible; -webkit-tap-highlight-color: transparent; }
+  #board g.snake { cursor: pointer; outline-offset: 0; }
+  #board g.snake.gone { pointer-events: none; }
+  #board .hit { stroke: transparent; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  #board .body { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  @media (hover: hover) { #board g.snake:hover { filter: brightness(1.12); } .bar button:hover { background: var(--text); color: var(--bg); } }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
+  .bar p { margin: 0; font-size: 15px; color: var(--sub); }
+  .bar button { flex: none; height: 44px; padding: 0 20px; border-radius: 22px; background: none; border: 1px solid rgba(239,233,222,.4); font-size: 14px; transition: background-color .15s var(--ease), color .15s var(--ease); }
+  .bar button.next { background: var(--text); color: var(--bg); }
+
+  .study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .stages { position: relative; aspect-ratio: 1; }
+  .stages img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform-origin: 50% 90%; }
+  .stages img.on { opacity: 1; }
+  .stages.hop img.on { animation: hop .55s var(--ease); }
+  @keyframes hop { 0% { transform: scale(1.06, .88); } 40% { transform: translateY(-9%) scale(.97, 1.04); } 100% { transform: none; } }
+  .sgong p { margin: 16px 0 0; min-height: 3.2em; text-align: center; font-size: 15px; line-height: 1.6; color: var(--sub); }
+  .study fieldset { min-width: 0; margin: 0; padding: 24px; border: 0; border-radius: 20px; background: #FDFDFE; color: #1B2230; }
+  .study legend { float: left; width: 100%; padding: 0; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+  .study legend b { font-size: 18px; font-weight: 700; } .study legend span { font-size: 14px; line-height: 2; color: #5A6275; }
+  .study label { clear: both; display: flex; align-items: center; min-height: 52px; border-top: 1px solid #E6E8EF; cursor: pointer; }
+  .study input { position: absolute; opacity: 0; width: 24px; height: 24px; margin: 0; }
+  .study label span { display: flex; align-items: center; gap: 12px; width: 100%; font-size: 16px; font-weight: 500; transition: color .2s var(--ease); }
+  .study label span::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 8px; border: 2px solid #B9C0D0; background: center / 16px no-repeat; transition: background-color .15s var(--ease), border-color .15s var(--ease); }
+  .study label:hover span::before { border-color: var(--orange); }
+  .study input:checked + span { color: #6B7284; text-decoration: line-through; }
+  .study input:checked + span::before { background-color: var(--orange); border-color: var(--orange); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.5 3.5L13 4.5'/%3E%3C/svg%3E"); }
+  .study input:focus-visible + span { outline-color: var(--orange); border-radius: 4px; }
 
   /* 마무리: 글자 사이 작은 사진 */
   .closing { padding: 96px 0 128px; text-align: center; }
@@ -126,7 +186,9 @@
   .closing a { text-decoration: none; display: inline-block; }
   .closing .big { font-size: clamp(56px, 11vw, 176px); line-height: 1.1; display: block; }
   .closing .inline { display: inline-block; vertical-align: middle; width: .9em; height: .62em; margin: 0 .12em; border-radius: 4px; overflow: hidden; transform: translateY(-.06em); }
-  .closing .inline img { width: 100%; height: 100%; object-fit: cover; }
+  .closing .inline { position: relative; }
+  .closing .inline img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .closing .inline img.on { opacity: 1; }
   .closing .mail { display: block; margin-top: 32px; font-size: 15px; color: var(--sub); }
   .closing a:hover .mail { color: var(--text); }
 
@@ -140,7 +202,14 @@
     .hero .s1 { left: 36%; top: 96px; width: 40%; }
     .hero .s2 { right: 4px; top: 48px; width: 20%; }
     .hero .s3 { left: 8%; top: 240px; width: 22%; }
-    .hero .caption { margin-top: 232px; }
+    .hero .s4 { right: 6%; top: 300px; width: 19%; }
+    .hero .caption { margin-top: 260px; }
+    .cards { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .who div { flex-direction: row; flex-wrap: wrap; gap: 0 20px; }
+    .who button { font-size: 20px; } .who button[aria-pressed="true"] { translate: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    .card figcaption { font-size: clamp(28px, 8.4vw, 42px); }
+    .study { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .stages { width: 200px; margin: 0 auto; } .sgong p { min-height: 0; }
     .statement { padding: 200px 0; }
     .statement .a { width: 30%; top: 24px; left: 0; }
     .statement .b { width: 44%; bottom: 24px; }
@@ -151,9 +220,6 @@
     .app-top span.kind { display: none; }
     .app-body, .app.flip .app-body { grid-template-columns: 1fr; gap: 40px; }
     .app.flip .app-body > div:first-child { order: 0; }
-    .visual .main { grid-column: 1 / 9; }
-    .visual .side { grid-column: 9 / 13; margin-bottom: 32px; }
-    .visual .art { grid-column: 1 / 13; }
     .closing { padding: 64px 0 96px; }
   }
 </style>
@@ -179,20 +245,21 @@
     <div class="shot s1 rise d1"><img src="/mworagobonaeji/lp-shot-2.webp" alt="화분 사진 위에 손글씨 인사가 얹힌 카드"></div>
     <div class="shot s2 rise d2"><img src="/snakeescape/se-home.webp" alt="" aria-hidden="true"></div>
     <div class="shot s3 sticker rise d2"><img src="/seuseugong/sg-cheer.webp" alt="" aria-hidden="true"></div>
-    <p class="caption rise d2"><b>작은 앱을 만듭니다.</b> 명절 인사를 고민하는 부모님 세대부터, 시간표를 챙기는 학생, 잠깐 머리를 식히고 싶은 누구에게나.</p>
+    <div class="shot s4 rise d2"><img src="/mworagobonaeji/card-spouse.webp" alt="" aria-hidden="true"></div>
+    <p class="caption rise d2"><b>작은 앱을 만듭니다.</b> 명절 인사를 고민하는 부모님 세대부터, 시간표를 챙기는 학생, 잠깐 머리를 식히고 싶은 누구에게나.<span class="hint">화면 조각을 잡아서 옮겨 보세요</span></p>
   </div>
 </section>
 
 <section class="statement">
   <div class="shot a"><img src="/mworagobonaeji/lp-shot-1.webp" alt="" aria-hidden="true" loading="lazy"></div>
   <div class="shot b"><img src="/snakeescape/se-boss.webp" alt="" aria-hidden="true" loading="lazy"></div>
-  <div class="wrap"><p class="serif">설명서 없이,<br>열자마자 쓸 수 있게</p></div>
+  <div class="wrap"><p class="serif words"><span>설명서</span> <span>없이,</span><br><span>열자마자</span> <span>쓸 수</span> <span>있게</span></p></div>
 </section>
 
 <section class="app" id="mworagobonaeji">
   <div class="wrap">
     <div class="app-top"><span class="num">01</span><span class="tile v"><img src="/mworagobonaeji-icon.svg" alt=""></span><b>뭐라고 보내지</b><span class="kind">인사 문구 · 카드 · 기념일 알림</span></div>
-    <h2 class="serif">이번 명절엔<br>뭐라고 보내지?</h2>
+    <h2 class="serif lines"><span><i>이번 명절엔</i></span><span><i>뭐라고 보내지?</i></span></h2>
     <div class="app-body">
       <div>
         <p class="desc">받는 분과 날만 고르면 어울리는 인사 문구와 카드가 바로 나와요. 카카오톡이나 문자로 바로 보내면 끝이에요.</p>
@@ -205,9 +272,26 @@
           <a class="btn" href="/mworagobonaeji/">자세히 보기</a>
         </div>
       </div>
-      <div class="visual">
-        <div class="shot main"><img src="/mworagobonaeji/lp-shot-2.webp" alt="화분 사진 위에 손글씨 인사가 얹힌 카드 화면" loading="lazy" style="object-position:50% 0"></div>
-        <div class="shot side"><img src="/mworagobonaeji/lp-shot-3.webp" alt="AI로 새 문구를 만드는 화면" loading="lazy" style="object-position:50% 0"></div>
+      <div class="try cards">
+        <div class="who">
+          <p id="who-label">설 인사, 누구에게 보낼까요?</p>
+          <div role="group" aria-labelledby="who-label">
+            <button type="button" aria-pressed="true">부모님</button>
+            <button type="button" aria-pressed="false">장인·장모님</button>
+            <button type="button" aria-pressed="false">배우자</button>
+            <button type="button" aria-pressed="false">친구</button>
+            <button type="button" aria-pressed="false">거래처</button>
+            <button type="button" aria-pressed="false">아이 선생님</button>
+          </div>
+        </div>
+        <div class="card" aria-live="polite">
+          <figure class="top light on"><img src="/mworagobonaeji/card-parents.webp" alt="" loading="lazy"><figcaption><span>올해도 두 분이</span><span>손잡고 산책하시는 모습</span><span>오래 보고 싶어요.</span></figcaption></figure>
+          <figure class="bottom light" aria-hidden="true"><img src="/mworagobonaeji/card-inlaws.webp" alt="" loading="lazy"><figcaption><span>장모님 식혜가</span><span>벌써 생각나요.</span><span>곧 뵙겠습니다.</span></figcaption></figure>
+          <figure class="bottom" aria-hidden="true"><img src="/mworagobonaeji/card-spouse.webp" alt="" loading="lazy"><figcaption><span>이번 명절엔</span><span>운전은 내가 다 할게.</span><span>당신은 푹 자.</span></figcaption></figure>
+          <figure class="top" aria-hidden="true"><img src="/mworagobonaeji/card-friend.webp" alt="" loading="lazy"><figcaption><span>떡국 먹고</span><span>나이 또 먹네.</span><span>그래도 복은 받자.</span></figcaption></figure>
+          <figure class="top" aria-hidden="true"><img src="/mworagobonaeji/card-client.webp" alt="" loading="lazy"><figcaption><span>새해 복 많이 받으십시오.</span><span>올 한 해 귀사에</span><span>좋은 일이 가득하길.</span></figcaption></figure>
+          <figure class="bottom" aria-hidden="true"><img src="/mworagobonaeji/card-teacher.webp" alt="" loading="lazy"><figcaption><span>새해 복 많이 받으세요.</span><span>올해도 우리 아이</span><span>잘 부탁드립니다.</span></figcaption></figure>
+        </div>
       </div>
     </div>
   </div>
@@ -216,7 +300,7 @@
 <section class="app flip" id="snakeescape">
   <div class="wrap">
     <div class="app-top"><span class="num">02</span><span class="tile g"><img src="/snakeescape/se-icon.webp" alt=""></span><b>Snake Escape</b><span class="kind">퍼즐 게임</span></div>
-    <h2 class="serif">뱀을 하나씩 톡,<br>판 밖으로 탈출</h2>
+    <h2 class="serif lines"><span><i>뱀을 하나씩 톡,</i></span><span><i>판 밖으로 탈출</i></span></h2>
     <div class="app-body">
       <div>
         <p class="desc">어느 뱀부터 빼야 길이 막히지 않을까요? 순서를 읽고 하나씩 탭해서 모든 뱀을 판 밖으로 내보내는 퍼즐이에요.</p>
@@ -229,9 +313,12 @@
           <a class="btn" href="/snakeescape/">고객 지원</a>
         </div>
       </div>
-      <div class="visual">
-        <div class="shot main"><img src="/snakeescape/se-home.webp" alt="Snake Escape 홈 화면, 하트 모양 판에 얽힌 뱀들" loading="lazy" style="object-position:50% 30%"></div>
-        <div class="shot side"><img src="/snakeescape/se-boss.webp" alt="레벨 100 보스 판" loading="lazy" style="object-position:50% 20%"></div>
+      <div class="try puzzle">
+        <svg id="board" viewBox="0 0 400 400" role="group" aria-label="뱀 탈출 맛보기 퍼즐"></svg>
+        <div class="bar">
+          <p id="puzzle-msg" aria-live="polite">머리 앞이 비어 있는 뱀부터 눌러 보세요</p>
+          <button type="button" id="puzzle-btn">처음부터</button>
+        </div>
       </div>
     </div>
   </div>
@@ -240,7 +327,7 @@
 <section class="app" id="seuseugong">
   <div class="wrap">
     <div class="app-top"><span class="num">03</span><span class="tile o"><img src="/seuseugong/sg-icon.webp" alt=""></span><b>스스공</b><span class="kind">스스로 공부 · 학교생활 도우미</span></div>
-    <h2 class="serif">오늘 시간표와 급식,<br>한 화면에</h2>
+    <h2 class="serif lines"><span><i>오늘 시간표와 급식,</i></span><span><i>한 화면에</i></span></h2>
     <div class="app-body">
       <div>
         <p class="desc">우리 학교만 고르면 시간표, 급식, 학사일정을 나이스 공식 정보로 바로 보여 줘요. 아침마다 학교 홈페이지를 뒤질 필요가 없어요.</p>
@@ -254,13 +341,15 @@
           <span class="soon">곧 출시</span>
         </div>
       </div>
-      <div class="visual sg">
-        <img class="widget" src="/seuseugong/sg-widget-today.webp" alt="오늘 할 공부를 보여 주는 홈 화면 위젯: 국어 2단원 진도, 4개 중 1개 했어요" loading="lazy">
-        <img class="widget small" src="/seuseugong/sg-widget-upcoming.webp" alt="다가오는 일 위젯: 수행평가와 시험 D-day" loading="lazy">
-        <figure class="grow">
-          <div><img src="/seuseugong/sg-stage0.webp" alt="" loading="lazy"><img src="/seuseugong/sg-stage1.webp" alt="" loading="lazy"><img src="/seuseugong/sg-stage2.webp" alt="" loading="lazy"><img src="/seuseugong/sg-stage3.webp" alt="" loading="lazy"><img src="/seuseugong/sg-stage4.webp" alt="" loading="lazy"></div>
-          <figcaption class="label">공부를 끝낼 때마다 스공이가 씨앗에서 꽃까지 자라요</figcaption>
-        </figure>
+      <div class="try study">
+        <div class="sgong"><div class="stages" aria-hidden="true"><img src="/seuseugong/sg-stage0.webp" alt="" class="on" loading="lazy"><img src="/seuseugong/sg-stage1.webp" alt="" loading="lazy"><img src="/seuseugong/sg-stage2.webp" alt="" loading="lazy"><img src="/seuseugong/sg-stage3.webp" alt="" loading="lazy"><img src="/seuseugong/sg-stage4.webp" alt="" loading="lazy"></div><p id="sgong-msg" aria-live="polite">아직 씨앗이에요. 할 일을 하나씩 끝내 보세요</p></div>
+        <fieldset>
+          <legend><b>오늘 할 공부</b><span id="done-count">4개 중 0개 했어요</span></legend>
+            <label><input type="checkbox"><span>국어 2단원 진도</span></label>
+            <label><input type="checkbox"><span>영어 단어</span></label>
+            <label><input type="checkbox"><span>사회 발표 준비</span></label>
+            <label><input type="checkbox"><span>국어 기말 공부</span></label>
+        </fieldset>
       </div>
     </div>
   </div>
@@ -270,7 +359,7 @@
 <section class="closing" id="contact">
   <div class="wrap">
     <a href="mailto:ssd9911033@gmail.com">
-      <span class="big serif">메일<span class="inline"><img src="/mworagobonaeji/lp-shot-2.webp" alt="" style="object-position:50% 46%; transform:scale(2.6); transform-origin:50% 46%"></span>로</span>
+      <span class="big serif">메일<span class="inline"><img src="/mworagobonaeji/card-parents.webp" alt="" class="on" style="object-position:50% 58%" loading="lazy"><img src="/mworagobonaeji/card-spouse.webp" alt="" style="object-position:50% 48%" loading="lazy"><img src="/mworagobonaeji/card-client.webp" alt="" style="object-position:50% 66%" loading="lazy"><img src="/mworagobonaeji/card-inlaws.webp" alt="" style="object-position:50% 36%" loading="lazy"><img src="/mworagobonaeji/card-teacher.webp" alt="" style="object-position:50% 20%" loading="lazy"></span>로</span>
       <span class="big serif">물어보세요</span>
       <span class="mail">ssd9911033@gmail.com</span>
     </a>
@@ -284,6 +373,155 @@
     <a href="mailto:ssd9911033@gmail.com">ssd9911033@gmail.com</a>
   </div>
 </footer>
+
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* 1. 첫 화면 조각: 잡아서 옮기고, 놓으면 살짝 미끄러짐. 스크롤과 마우스에는 깊이만큼 따라 움직임 */
+  const hero = $('.hero'), depth = [.16, -.1, .28, -.2];
+  const pieces = $$('.hero .shot').map((el, i) => ({ el, d: depth[i], x: 0, y: 0, vx: 0, vy: 0, held: false }));
+  const drift = $$('.statement .shot').map((el, i) => ({ el, d: i ? -.14 : .14 }));
+  const words = $$('.words span'), line = $('.words');
+  let mx = 0, my = 0, tx = 0, ty = 0, running = false;
+
+  function frame() {
+    let busy = false;
+    mx += (tx - mx) * .08; my += (ty - my) * .08;
+    if (Math.abs(tx - mx) + Math.abs(ty - my) > .002) busy = true;
+    const vh = innerHeight, sy = scrollY;
+    for (const p of pieces) {
+      if (!p.held && Math.abs(p.vx) + Math.abs(p.vy) > .1) { p.x += p.vx; p.y += p.vy; p.vx *= .86; p.vy *= .86; keep(p); busy = true; }
+      const s = still ? 0 : p.d;
+      p.el.style.translate = `${p.x + mx * s * 160}px ${p.y + my * s * 110 + Math.min(sy, vh) * s}px`;
+      p.el.style.rotate = `${still ? 0 : clamp(p.vx * .35, -9, 9)}deg`;
+    }
+    if (!still) {
+      for (const p of drift) { const r = p.el.parentNode.getBoundingClientRect(); if (r.bottom > -200 && r.top < vh + 200) p.el.style.translate = `0 ${(r.top + r.height / 2 - vh / 2) * p.d}px`; }
+      const r = line.getBoundingClientRect(), t = clamp((vh * .92 - r.top) / (vh * .5), 0, 1) * words.length;
+      words.forEach((w, i) => w.style.opacity = clamp(t - i, .16, 1));
+    }
+    running = busy || pieces.some(p => p.held);
+    if (running) requestAnimationFrame(frame);
+  }
+  const wake = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  /* 조각이 화면 밖으로 사라지지 않게 */
+  function keep(p) {
+    const r = hero.getBoundingClientRect(), e = p.el, w = e.offsetWidth, h = e.offsetHeight;
+    let l = 0, t = 0; for (let n = e; n && n !== hero; n = n.offsetParent) { l += n.offsetLeft; t += n.offsetTop; }
+    const x = clamp(p.x, -l - w * .4, r.width - l - w * .6), y = clamp(p.y, -t, r.height - t - h * .7);
+    if (x !== p.x) p.vx = 0; if (y !== p.y) p.vy = 0;
+    p.x = x; p.y = y;
+  }
+  for (const p of pieces) {
+    let px, py;
+    p.el.addEventListener('pointerdown', e => { if (e.button) return; p.el.setPointerCapture(e.pointerId); p.held = true; p.vx = p.vy = 0; px = e.clientX; py = e.clientY; p.el.classList.add('held'); wake(); });
+    p.el.addEventListener('pointermove', e => {
+      if (!p.held) return;
+      const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+      p.x += dx; p.y += dy; p.vx = still ? 0 : p.vx * .5 + dx * .5; p.vy = still ? 0 : p.vy * .5 + dy * .5; keep(p);
+    });
+    const drop = () => { p.held = false; p.el.classList.remove('held'); wake(); };
+    p.el.addEventListener('pointerup', drop); p.el.addEventListener('pointercancel', drop);
+  }
+  if (!still && matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; wake(); });
+  addEventListener('scroll', wake, { passive: true }); addEventListener('resize', () => { pieces.forEach(keep); wake(); }); wake();
+
+  /* 2. 제목 */
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .2 });
+  $$('.lines').forEach(h => seen.observe(h));
+
+  /* 3. 뭐라고 보내지: 받는 분을 고르면 카드가 바뀜 (문구와 배경은 앱에 든 것) */
+  const who = $$('.who button'), figs = $$('.card figure');
+  who.forEach((b, i) => b.addEventListener('click', () => {
+    who.forEach((x, j) => x.setAttribute('aria-pressed', i === j));
+    figs.forEach((f, j) => { f.classList.toggle('on', i === j); i === j ? f.removeAttribute('aria-hidden') : f.setAttribute('aria-hidden', 'true'); });
+  }));
+
+  /* 4. Snake Escape 맛보기: 머리 앞이 비어 있으면 나가고, 막혀 있으면 부딪힘 */
+  const LEVELS = [{"n":4,"s":[[0,1,0,0],[3,0,3,1,3,2,3,3,2,3],[1,1,1,0,2,0,2,1,2,2],[1,2,1,3,0,3,0,2]]},{"n":5,"s":[[3,3,3,4,4,4,4,3],[2,3,2,4,1,4,0,4],[0,2,0,1,0,0,1,0,2,0],[2,1,3,1,3,0,4,0],[4,2,3,2,2,2],[0,3,1,3,1,2,1,1]]},{"n":6,"s":[[4,3,5,3],[3,5,4,5,5,5],[2,0,2,1,1,1,1,2],[1,0,0,0,0,1,0,2],[2,4,2,3,1,3,0,3,0,4],[0,5,1,5,2,5],[5,2,5,1,5,0,4,0,3,0],[4,2,4,1],[3,2,3,3,3,4,4,4]]}];
+  const COLORS = ['#6FE3B4', '#FFCF62', '#FF8296', '#74BDFF', '#FFA564', '#BBA0FF', '#B5DB5C', '#4DD0E1', '#F5A3D0'];
+  const NS = 'http://www.w3.org/2000/svg', board = $('#board'), msg = $('#puzzle-msg'), again = $('#puzzle-btn');
+  const make = (n, a, to) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); to.append(e); return e; };
+  let level = 0, snakes = [], run = 0;
+
+  function play(i) {
+    level = i; run++; board.replaceChildren(); again.textContent = '처음부터'; again.classList.remove('next');
+    const { n, s } = LEVELS[i], c = 400 / n, at = v => (v + .5) * c;
+    make('rect', { width: 400, height: 400, rx: 24, fill: '#1E2838' }, board);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) make('circle', { cx: at(x), cy: at(y), r: 3, fill: '#3A475C' }, board);
+    snakes = s.map((flat, k) => {
+      const cells = []; for (let j = 0; j < flat.length; j += 2) cells.push([flat[j], flat[j + 1]]);
+      const [hx, hy] = cells.at(-1), [nx, ny] = cells.at(-2), dx = hx - nx, dy = hy - ny, far = n + cells.length + 2;
+      const d = 'M' + cells.map(([x, y]) => at(x) + ' ' + at(y)).join('L'), full = d + `L${at(hx + dx * far)} ${at(hy + dy * far)}`;
+      const len = (cells.length - 1) * c, w = c * .56, color = COLORS[(k + i * 2) % COLORS.length];
+      const g = make('g', { class: 'snake', tabindex: 0, role: 'button', 'aria-label': `${k + 1}번 뱀` }, board);
+      make('path', { class: 'hit', d, 'stroke-width': c * .95 }, g);
+      const body = make('path', { class: 'body', d: full, stroke: color, 'stroke-width': w, 'stroke-dasharray': `${len} 9999` }, g);
+      const head = make('g', {}, g), r = w * .62, ex = r * .42;
+      make('circle', { r, fill: color }, head);
+      for (const q of [-1, 1]) { make('circle', { cx: r * .25, cy: q * ex, r: r * .34, fill: '#fff' }, head); make('circle', { cx: r * .37, cy: q * ex, r: r * .17, fill: '#151B27' }, head); }
+      const turn = Math.atan2(dy, dx) * 180 / Math.PI;
+      const snake = { g, cells, dx, dy, c, len, out: false, busy: false, put(t) {
+        const p = body.getPointAtLength(len + t); body.setAttribute('stroke-dashoffset', -t);
+        head.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${turn})`);
+      } };
+      snake.put(0);
+      g.addEventListener('click', () => tap(snake));
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(snake); } });
+      return snake;
+    });
+    say();
+  }
+  const left = () => snakes.filter(s => !s.out).length;
+  function say(t) { msg.textContent = t || (left() === snakes.length ? '머리 앞이 비어 있는 뱀부터 눌러 보세요' : `남은 뱀 ${left()}마리`); }
+  function tap(s) {
+    if (s.out || s.busy) return;
+    const n = LEVELS[level].n, taken = new Set(snakes.filter(o => !o.out).flatMap(o => o.cells.map(String)));
+    let [x, y] = s.cells.at(-1), gap = 0, hit = false;
+    for (x += s.dx, y += s.dy; x >= 0 && y >= 0 && x < n && y < n; x += s.dx, y += s.dy) { if (taken.has(x + ',' + y)) { hit = true; break; } gap++; }
+    const mine = run; s.busy = true;
+    if (hit) {
+      const reach = gap * s.c + s.c * .16; say('앞이 막혔어요. 다른 뱀부터 빼 볼까요?');
+      return move(still ? 0 : 260 + gap * 60, t => s.put(Math.sin(t * Math.PI) * reach), () => s.busy = false);
+    }
+    s.out = true; s.g.classList.add('gone'); s.g.setAttribute('tabindex', -1); s.g.setAttribute('aria-hidden', 'true');
+    board.append(s.g);
+    const end = (gap + 1.6) * s.c + s.len;
+    move(still ? 0 : 420 + end * .9, t => { s.put(t * t * end); s.g.style.opacity = clamp((1 - t) * 5, 0, 1); }, () => { if (mine === run) s.g.remove(); });
+    if (left()) return say();
+    const last = level === LEVELS.length - 1;
+    say(last ? '세 판 모두 탈출! 앱에서는 판이 점점 커져요' : '모두 탈출했어요!');
+    again.textContent = last ? '다시 하기' : '다음 판'; again.classList.add('next');
+  }
+  function move(ms, step, done) {
+    if (!ms) { step(1); return done(); }
+    const t0 = performance.now();
+    requestAnimationFrame(function f(now) { const t = clamp((now - t0) / ms, 0, 1); step(t); t < 1 ? requestAnimationFrame(f) : done(); });
+  }
+  again.addEventListener('click', () => play(left() ? level : (level + 1) % LEVELS.length));
+  play(0);
+
+  /* 5. 스스공: 할 일을 끝낸 만큼 스공이가 자람 */
+  const boxes = $$('.study input'), stages = $('.stages'), imgs = $$('.stages img'), NOTE = ['아직 씨앗이에요. 할 일을 하나씩 끝내 보세요', '새싹이 나왔어요', '잎이 자랐어요', '꽃봉오리가 맺혔어요', '오늘 공부 끝, 꽃이 피었어요!'];
+  function grow() {
+    const n = boxes.filter(b => b.checked).length;
+    imgs.forEach((m, i) => m.classList.toggle('on', i === n));
+    stages.classList.remove('hop'); void stages.offsetWidth; stages.classList.add('hop');
+    $('#done-count').textContent = `4개 중 ${n}개 했어요`; $('#sgong-msg').textContent = NOTE[n];
+  }
+  boxes.forEach(b => { b.checked = false; b.addEventListener('change', grow); });
+
+  /* 6. 마무리 사진: 마우스를 올리면 카드가 넘어감 */
+  const pics = $$('.closing .inline img'); let pic = 0, timer;
+  const flip = () => { pics[pic].classList.remove('on'); pic = (pic + 1) % pics.length; pics[pic].classList.add('on'); };
+  const link = $('.closing a');
+  link.addEventListener('pointerenter', () => { clearInterval(timer); flip(); if (!still) timer = setInterval(flip, 420); });
+  link.addEventListener('pointerleave', () => clearInterval(timer));
+}
+</script>
 
 
 </body>
