@@ -10,9 +10,6 @@
 <meta property="og:image" content="https://h9com.com/mworagobonaeji/lp-og.jpg">
 <meta name="theme-color" content="#0C0B0A">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet">
 <style>
   /* 밤의 화면: 검은 바탕, 큰 명조 글씨, 색은 앱 화면과 아이콘에만 */
   :root {
@@ -20,7 +17,7 @@
     --text: #EFE9DE; --sub: #AAA398; --muted: #8A847A;
     --line: rgba(239,233,222,.12);
     --violet: #4A3BB5; --green: #2E7A4E; --orange: #B8601F;
-    --serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+    --serif: "Pretendard Variable", Pretendard, system-ui, sans-serif;
     --ease: cubic-bezier(.2,.7,.2,1);
   }
   * { box-sizing: border-box; }
@@ -32,7 +29,7 @@
   a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 4px; }
   img { display: block; }
   .wrap { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
-  .serif { font-family: var(--serif); font-weight: 300; letter-spacing: -0.03em; }
+  .serif { font-family: var(--serif); font-weight: 700; letter-spacing: -0.05em; }
   .label { font-size: 13px; color: var(--muted); line-height: 1.6; }
 
   /* 사진 조각: 앱 화면을 잘라 붙인 콜라주 */
@@ -47,7 +44,7 @@
   /* 상단 */
   .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 10; }
   .nav .wrap { display: flex; align-items: center; height: 80px; gap: 40px; }
-  .logo { font-family: var(--serif); font-size: 22px; font-weight: 400; text-decoration: none; letter-spacing: -0.01em; }
+  .logo { font-size: 20px; font-weight: 700; text-decoration: none; letter-spacing: -0.02em; }
   .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
   .nav ul a { text-decoration: none; color: var(--sub); transition: color .15s var(--ease); }
   .nav ul a:hover { color: var(--text); }
@@ -114,7 +111,7 @@
   /* 대표의 말 */
   .note { padding: 128px 0; border-top: 1px solid var(--line); }
   .note .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; }
-  .note blockquote { margin: 0; grid-column: 2; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.6; }
+  .note blockquote { margin: 0; grid-column: 2; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.6; font-weight: 500; letter-spacing: -0.02em; }
   .note cite { display: block; margin-top: 24px; font-style: normal; font-family: "Pretendard Variable", Pretendard, sans-serif; letter-spacing: 0; }
 
   /* 마무리: 글자 사이 작은 사진 */
