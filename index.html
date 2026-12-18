@@ -3,64 +3,288 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>h.9com · 에이닷구컴</title>
-<meta name="description" content="h.9com이 만드는 앱을 소개합니다.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
+<title>h.9com · 손에 쥐면 바로 쓰이는 작은 앱</title>
+<meta name="description" content="에이닷구컴(h.9com)은 인사 카드 앱 뭐라고 보내지, 퍼즐 게임 Snake Escape, 학교생활 앱 스스공을 만듭니다.">
+<meta property="og:title" content="h.9com">
+<meta property="og:description" content="손에 쥐면 바로 쓰이는 작은 앱을 만듭니다.">
+<meta property="og:image" content="https://h9com.com/mworagobonaeji/lp-og.jpg">
+<meta name="theme-color" content="#191826">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
+  :root {
+    --ink: #191826; --sub: #5D5B6E; --paper: #F4F5F9; --white: #FFFFFF; --line: #DCDDE6;
+    --violet: #4A3BB5; --green: #2E7A4E; --orange: #D9772B;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Noto Sans KR", system-ui, sans-serif; background: #FAF8F5; color: #1F1B17; line-height: 1.7; word-break: keep-all; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
-  header { padding: 72px 0 40px; }
-  .logo { font-weight: 800; font-size: 40px; letter-spacing: -1px; margin: 0; }
-  .logo span { color: #4A3BB5; }
-  header p { color: #6B5F55; font-size: 18px; margin: 8px 0 0; }
-  h2 { font-size: 15px; letter-spacing: 1.5px; color: #6B5F55; font-weight: 500; margin: 0 0 16px; }
-  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; padding-bottom: 72px; }
-  .app { display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid #E8E1D8; border-radius: 20px;
-         padding: 20px; text-decoration: none; color: inherit; transition: transform .15s ease, box-shadow .15s ease; }
-  .app:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(40,30,90,.10); }
-  .app img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
-  .app b { display: block; font-size: 19px; }
-  .app span { color: #6B5F55; font-size: 15px; }
-  .mono { width: 64px; height: 64px; border-radius: 16px; flex: none; display: grid; place-items: center;
-          color: #fff; font-style: normal; font-weight: 800; font-size: 28px; }
-  .app small { display: block; font-size: 14px; margin-top: 2px; }
-  .app small a { color: #6B5F55; }
-  footer { border-top: 1px solid #E8E1D8; padding: 28px 0 48px; font-size: 14px; color: #6B5F55; }
-  footer a { color: inherit; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+  body { margin: 0; font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif; color: var(--ink); background: var(--paper);
+         font-size: 18px; line-height: 1.65; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #FFB547; outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* 상단 고정 메뉴 */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(244,245,249,.86); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; text-decoration: none; }
+  .logo i { font-style: normal; color: var(--violet); }
+  .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; font-size: 16px; font-weight: 500; }
+  .nav ul a { text-decoration: none; color: var(--sub); }
+  .nav ul a:hover { color: var(--ink); }
+
+  /* 히어로: 휴대폰 홈 화면 */
+  .hero { padding: 72px 0 96px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(44px, 6.2vw, 80px); line-height: 1.08; letter-spacing: -0.045em; font-weight: 800; margin: 0 0 26px; }
+  .hero .lead { font-size: 20px; color: var(--sub); margin: 0 0 34px; max-width: 26em; }
+  .hero .apps-inline { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 10px; border-radius: 999px; background: var(--white);
+          border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 16px; }
+  .pill b { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; color: #fff; font-size: 12px; }
+
+  .phone { justify-self: center; width: 320px; aspect-ratio: 9 / 18.5; border-radius: 46px; background: var(--ink); padding: 12px; box-shadow: 0 40px 80px -30px rgba(25,24,38,.45); }
+  .screen { position: relative; height: 100%; border-radius: 35px; overflow: hidden; padding: 58px 22px 22px;
+            background: radial-gradient(120% 80% at 20% 0%, #6A5CE0 0%, #3B2F98 55%, #241C66 100%); color: #fff; }
+  .screen .clock { position: absolute; top: 16px; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 600; opacity: .9; }
+  .screen p { color: #fff; max-width: none; }
+  .screen .date { font-size: 15px; opacity: .8; margin: 6px 0 0; }
+  .screen .time { font-size: 62px; font-weight: 300; letter-spacing: -0.04em; line-height: 1; margin: 0 0 40px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 8px; }
+  .grid .ic { width: 100%; max-width: 56px; height: auto; aspect-ratio: 1; }
+  .grid a, .grid span { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11.5px; text-decoration: none; text-align: center; line-height: 1.25; }
+  .ic { width: 56px; height: 56px; border-radius: 17px; display: grid; place-items: center; font-weight: 800; font-size: 24px; color: #fff; }
+  .ic img { width: 100%; height: 100%; border-radius: 17px; }
+  .ghost .ic { background: rgba(255,255,255,.12); }
+  .ghost { opacity: .55; }
+  .grid a .ic { box-shadow: 0 6px 16px rgba(0,0,0,.25); animation: pop .5s cubic-bezier(.3,1.5,.6,1) both; }
+  .grid a:nth-child(2) .ic { animation-delay: .12s; } .grid a:nth-child(3) .ic { animation-delay: .24s; }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+  .dock { position: absolute; left: 16px; right: 16px; bottom: 16px; height: 76px; border-radius: 26px; background: rgba(255,255,255,.14); }
+
+  /* 앱 소개 띠 */
+  .app { color: #fff; padding: 104px 0; }
+  .app .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .app.flip .visual { order: -1; }
+  .app-head { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+  .app-head .ic { width: 64px; height: 64px; border-radius: 18px; background: rgba(255,255,255,.18); }
+  .app-head span { display: block; font-size: 15px; opacity: .8; }
+  .app h2 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.15; letter-spacing: -0.04em; margin: 0 0 20px; font-weight: 800; }
+  .app p.desc { font-size: 19px; opacity: .88; margin: 0 0 26px; max-width: 28em; }
+  .app ul { margin: 0 0 34px; padding: 0; list-style: none; }
+  .app li { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.2); font-size: 17px; }
+  .app li:last-child { border-bottom: 1px solid rgba(255,255,255,.2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-block; padding: 14px 24px; border-radius: 14px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; font-size: 17px; }
+  .btn.line { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.55); }
+  .soon { font-size: 15px; opacity: .75; }
+  .visual { justify-self: center; width: min(360px, 100%); }
+  .visual img { width: 100%; display: block; border-radius: 26px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); }
+  .visual svg { width: 100%; height: auto; display: block; }
+
+  .v { background: var(--violet); } .g { background: var(--green); } .o { background: var(--orange); }
+
+  /* 만드는 곳 */
+  .about { padding: 112px 0 96px; }
+  .about .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; }
+  .about h2 { font-size: clamp(32px, 4vw, 46px); letter-spacing: -0.04em; line-height: 1.2; margin: 0; font-weight: 800; }
+  .about p { color: var(--sub); margin: 0 0 18px; font-size: 19px; }
+  .contact { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact .btn { background: var(--ink); color: #fff; }
+  .contact .btn.line { background: transparent; color: var(--ink); border-color: var(--line); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: 14px; color: var(--sub); line-height: 1.9; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+  footer nav a { margin-right: 14px; }
+
+  @media (max-width: 860px) {
+    body { font-size: 17px; }
+    .nav ul { display: none; }
+    .hero { padding: 40px 0 72px; }
+    .hero .wrap, .app .wrap, .about .wrap { grid-template-columns: 1fr; gap: 44px; }
+    .app.flip .visual { order: 0; }
+    .phone { width: 280px; }
+    .app { padding: 80px 0; }
+    .visual { width: min(300px, 100%); }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1 class="logo">h<span>.</span>9com</h1>
-    <p>일상에 작게 쓸모 있는 앱을 만듭니다.</p>
-  </header>
-  <h2>APPS</h2>
-  <div class="apps">
-    <!-- 새 앱은 아래 a 블록을 복사해 추가 -->
-    <a class="app" href="/mworagobonaeji/">
-      <img src="/mworagobonaeji-icon.svg" alt="">
-      <div><b>뭐라고 보내지</b><span>받는 분에 맞는 인사 문구와 카드</span></div>
-    </a>
-    <a class="app" href="/snakeescape/">
-      <i class="mono" style="background:#2F7D4F">S</i>
-      <div><b>Snake Escape</b><span>뱀을 탭해서 탈출시키는 퍼즐 게임</span></div>
-    </a>
-    <div class="app">
-      <i class="mono" style="background:#E0873A">스</i>
-      <div><b>스스공</b><span>우리 학교 시간표·급식·학사일정</span>
-      <small><a href="/seuseugong/privacy.html">개인정보처리방침</a> · <a href="/seuseugong/terms.html">이용약관</a></small></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">h<i>.</i>9com</a>
+    <ul>
+      <li><a href="#mworagobonaeji">뭐라고 보내지</a></li>
+      <li><a href="#snakeescape">Snake Escape</a></li>
+      <li><a href="#seuseugong">스스공</a></li>
+      <li><a href="#about">만드는 곳</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>손에 쥐면<br>바로 쓰이는<br>작은 앱을 만듭니다</h1>
+      <p class="lead">명절 인사를 고민하는 부모님 세대부터, 시간표를 챙기는 학생, 잠깐 머리를 식히고 싶은 누구에게나. 설명서 없이 열자마자 쓸 수 있게 만듭니다.</p>
+      <div class="apps-inline">
+        <a class="pill" href="#mworagobonaeji"><b style="background:var(--violet)">뭐</b>뭐라고 보내지</a>
+        <a class="pill" href="#snakeescape"><b style="background:var(--green)">S</b>Snake Escape</a>
+        <a class="pill" href="#seuseugong"><b style="background:var(--orange)">스</b>스스공</a>
+      </div>
+    </div>
+    <div class="phone" aria-label="h.9com 앱이 깔린 휴대폰 홈 화면">
+      <div class="screen">
+        <div class="clock">9:41</div>
+        <p class="date">12월 18일 목요일</p>
+        <p class="time">9:41</p>
+        <div class="grid">
+          <a href="#mworagobonaeji"><div class="ic"><img src="/mworagobonaeji-icon.svg" alt=""></div>뭐라고 보내지</a>
+          <a href="#snakeescape"><div class="ic" style="background:var(--green)">S</div>Snake Escape</a>
+          <a href="#seuseugong"><div class="ic" style="background:var(--orange)">스</div>스스공</a>
+          <span class="ghost" aria-hidden="true"><div class="ic"></div>&nbsp;</span>
+          <span class="ghost" aria-hidden="true"><div class="ic"></div>&nbsp;</span>
+          <span class="ghost" aria-hidden="true"><div class="ic"></div>&nbsp;</span>
+          <span class="ghost" aria-hidden="true"><div class="ic"></div>&nbsp;</span>
+          <span class="ghost" aria-hidden="true"><div class="ic"></div>&nbsp;</span>
+        </div>
+        <div class="dock"></div>
+      </div>
     </div>
   </div>
-</div>
+</section>
+
+<section class="app v" id="mworagobonaeji">
+  <div class="wrap">
+    <div>
+      <div class="app-head"><div class="ic"><img src="/mworagobonaeji-icon.svg" alt=""></div><div><b>뭐라고 보내지</b><span>인사 문구 · 카드 · 기념일 알림</span></div></div>
+      <h2>"이번 명절엔<br>뭐라고 보내지?"</h2>
+      <p class="desc">받는 분과 날만 고르면 어울리는 인사 문구와 카드가 바로 나와요. 카카오톡이나 문자로 바로 보내면 끝이에요.</p>
+      <ul>
+        <li>부모님, 거래처, 아이 선생님까지 관계에 맞춘 말투</li>
+        <li>사진 위에 손글씨 문구를 얹은 카드 한 장</li>
+        <li>음력 명절과 기념일을 미리 알려 주는 알림</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="/mworagobonaeji/">자세히 보기</a>
+        <a class="btn line" href="https://h9com.com/mworagobonaeji-content/privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="visual"><img src="/mworagobonaeji/lp-shot-2.webp" alt="화분 사진 위에 손글씨 인사가 얹힌 카드 화면" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="app g flip" id="snakeescape">
+  <div class="wrap">
+    <div>
+      <div class="app-head"><div class="ic">S</div><div><b>Snake Escape</b><span>퍼즐 게임</span></div></div>
+      <h2>뱀을 하나씩 톡,<br>판 밖으로 탈출</h2>
+      <p class="desc">어느 뱀부터 빼야 길이 막히지 않을까요? 순서를 읽고 하나씩 탭해서 모든 뱀을 판 밖으로 내보내는 퍼즐이에요.</p>
+      <ul>
+        <li>한 판 1~2분, 잠깐 머리 식히기 좋은 길이</li>
+        <li>점점 꼬여 가는 스테이지와 랭킹</li>
+        <li>광고 제거 구매 후 재설치해도 구매 복원</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="/snakeescape/">고객 지원</a>
+        <a class="btn line" href="/snakeescape/privacy.html">개인정보처리방침</a>
+        <a class="btn line" href="/snakeescape/terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <svg viewBox="0 0 360 360">
+        <rect x="0" y="0" width="360" height="360" rx="28" fill="#235E3C"/>
+        <g fill="#2B6E47">
+          <rect x="30" y="30" width="300" height="300" rx="16"/>
+        </g>
+        <g stroke="#3B8459" stroke-width="1">
+          <path d="M80 30v300M130 30v300M180 30v300M230 30v300M280 30v300M30 80h300M30 130h300M30 180h300M30 230h300M30 280h300"/>
+        </g>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="30">
+          <path d="M55 105 H155 V205" stroke="#FFD15C"/>
+          <path d="M205 55 V155 H305" stroke="#FF8A65"/>
+          <path d="M105 305 V255 H255 V205" stroke="#9AD7FF"/>
+          <path d="M305 255 V305 H205" stroke="#F4F5F9"/>
+        </g>
+        <g fill="#191826">
+          <circle cx="160" cy="200" r="4"/><circle cx="150" cy="200" r="4"/>
+          <circle cx="300" cy="150" r="4"/><circle cx="300" cy="160" r="4"/>
+          <circle cx="250" cy="210" r="4"/><circle cx="260" cy="210" r="4"/>
+          <circle cx="210" cy="300" r="4"/><circle cx="210" cy="310" r="4"/>
+        </g>
+        <path d="M318 155 l22 0 m-8 -8 l8 8 -8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="app o" id="seuseugong">
+  <div class="wrap">
+    <div>
+      <div class="app-head"><div class="ic">스</div><div><b>스스공</b><span>스스로 공부 · 학교생활 도우미</span></div></div>
+      <h2>오늘 시간표와 급식,<br>한 화면에</h2>
+      <p class="desc">우리 학교만 고르면 시간표, 급식, 학사일정을 나이스 공식 정보로 바로 보여 줘요. 아침마다 학교 홈페이지를 뒤질 필요가 없어요.</p>
+      <ul>
+        <li>교육부 나이스 교육정보 개방 포털의 공식 데이터</li>
+        <li>오늘 몇 교시에 무슨 과목인지 한눈에</li>
+        <li>시험, 방학 같은 학사일정 미리 보기</li>
+      </ul>
+      <div class="actions">
+        <a class="btn line" href="/seuseugong/privacy.html">개인정보처리방침</a>
+        <a class="btn line" href="/seuseugong/terms.html">이용약관</a>
+        <span class="soon">곧 출시</span>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <svg viewBox="0 0 360 380" font-family="Pretendard Variable, Pretendard, sans-serif">
+        <rect width="360" height="380" rx="28" fill="#FFF7EE"/>
+        <text x="28" y="50" font-size="15" fill="#8A6A4F">12월 18일 목요일</text>
+        <text x="28" y="80" font-size="24" font-weight="800" fill="#2A1E14">오늘 시간표</text>
+        <g font-size="16" fill="#2A1E14">
+          <rect x="28" y="100" width="304" height="40" rx="10" fill="#fff"/><text x="44" y="126" fill="#B8865A">1교시</text><text x="112" y="126">국어</text>
+          <rect x="28" y="146" width="304" height="40" rx="10" fill="#D9772B"/><text x="44" y="172" fill="#FFE3C9">2교시</text><text x="112" y="172" fill="#fff" font-weight="700">수학</text><text x="270" y="172" fill="#fff" font-size="13">지금</text>
+          <rect x="28" y="192" width="304" height="40" rx="10" fill="#fff"/><text x="44" y="218" fill="#B8865A">3교시</text><text x="112" y="218">과학</text>
+          <rect x="28" y="238" width="304" height="40" rx="10" fill="#fff"/><text x="44" y="264" fill="#B8865A">4교시</text><text x="112" y="264">영어</text>
+        </g>
+        <rect x="28" y="294" width="304" height="62" rx="12" fill="#FFE7CF"/>
+        <text x="44" y="320" font-size="13" fill="#8A6A4F">점심 급식</text>
+        <text x="44" y="342" font-size="16" fill="#2A1E14">현미밥 · 된장국 · 제육볶음 · 귤</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>에이닷구컴은<br>부산에서 앱을<br>만드는 작은 회사입니다</h2>
+    <div>
+      <p>필요한 기능만 넣고, 글씨는 크게, 버튼은 누르기 쉽게 만듭니다. 회원가입 없이 바로 쓰고, 꼭 필요한 정보만 다룹니다.</p>
+      <p>앱을 쓰다 불편한 점이나 바라는 기능이 있으면 메일로 알려 주세요. 직접 읽고 답장드립니다.</p>
+      <div class="contact">
+        <a class="btn" href="mailto:ssd9911033@gmail.com">메일 보내기</a>
+        <a class="btn line" href="#top">맨 위로</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer>
   <div class="wrap">
-    에이닷구컴 (h.9com) · 대표 김현식 · 사업자등록번호 259-05-03787<br>
-    문의 <a href="mailto:ssd9911033@gmail.com">ssd9911033@gmail.com</a> · © 2026 h.9com
+    <div>
+      에이닷구컴 (h.9com) · 대표 김현식 · 사업자등록번호 259-05-03787<br>
+      부산광역시 연제구 여고로52번길 25, 204호 · ssd9911033@gmail.com
+    </div>
+    <div>© 2026 h.9com</div>
   </div>
 </footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+</script>
 </body>
 </html>
